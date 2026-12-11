@@ -16,6 +16,7 @@ Lokalny, terminalowy asystent AI oparty na **Ollamie**, łączący architekturę
   - `/code <zadanie>` – pisanie, analiza i debugowanie kodu (`qwen3-coder:latest`).
   - `/gpt <pytanie>` – ogólne zadania i rozumowanie z użyciem `gpt-oss:20b`.
   - `/web <pytanie>` – pobiera kontekst z DuckDuckGo przed udzieleniem odpowiedzi (można łączyć z dowolnym trybem, np. `/gpt /web ...` lub `/sec /web ...`).
+  - `"exit", "wyjdź", "wyjdz", "quit", "q"` – pozwala na wyjście z programu i wyświetla wiadomość pożegnalną.
 - **Statystyki i zapis historii:** pomiar czasu każdego etapu, liczby wygenerowanych tokenów, przepustowości (`tok/s`) oraz automatyczny zapis wyników do `wyniki_agentow.txt`.
 
 ## Wymagania

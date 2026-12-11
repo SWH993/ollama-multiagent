@@ -1,4 +1,5 @@
 import re
+import readline
 import shutil
 import sys
 import threading
@@ -55,7 +56,7 @@ def oczysc_final_tekst(tekst: str) -> str:
     return czysty.strip()
 
 
-def szukaj_w_internecie(zapytanie: str, ile_wynikow: int = 2) -> str:
+def szukaj_w_internecie(zapytanie: str, ile_wynikow: int = 3) -> str:
     pokaz_postep("Przeszukuję internet (DuckDuckGo)")
     try:
         wyniki_tekst = []
@@ -68,7 +69,7 @@ def szukaj_w_internecie(zapytanie: str, ile_wynikow: int = 2) -> str:
         if not wyniki_tekst:
             return "Brak aktualnych wyników w wyszukiwarce."
         return "\n".join(wyniki_tekst)
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         return f"Błąd sieci: {e}. Odpowiedz na podstawie własnej wiedzy."
 
 
@@ -267,7 +268,7 @@ def szybka_odpowiedz(zadanie: str, uzyj_internetu: bool = False) -> None:
             f"Aktualny czas: {aktualny_czas}\n"
             f"Pytanie: {zadanie}{kontekst_sieciowy}"
         ),
-        opcje={"num_ctx": 1024, "temperature": 0.3, "top_p": 0.85, "num_predict": 160},
+        opcje={"num_ctx": 1024, "temperature": 0.3, "top_p": 0.85, "num_predict": 200},
         statystyki_lista=statystyki,
         nazwa_roli="Szybki asystent (/fast)",
         domyslny_ctx=1024,
@@ -388,7 +389,7 @@ def tryb_gpt(zadanie: str, uzyj_internetu: bool = False) -> None:
             "temperature": 0.2,
             "top_p": 0.85,
             "repeat_penalty": 1.12,
-            "num_predict": 1100,
+            "num_predict": 1200,
         },
         statystyki_lista=statystyki,
         nazwa_roli="Asystent GPT-OSS (/gpt)",
@@ -421,7 +422,7 @@ def zespol_5_agentow(zadanie: str, uzyj_internetu: bool = False) -> None:
             f"Aktualny czas: {aktualny_czas}\n"
             f"Pytanie: {zadanie}{kontekst_sieciowy}"
         ),
-        opcje={"num_ctx": 1024, "temperature": 0.25, "top_p": 0.8, "num_predict": 80},
+        opcje={"num_ctx": 1024, "temperature": 0.25, "top_p": 0.8, "num_predict": 200},
         statystyki_lista=statystyki,
         opis_postepu="Architekt tworzy plan",
     )
@@ -439,7 +440,7 @@ def zespol_5_agentow(zadanie: str, uzyj_internetu: bool = False) -> None:
             f"Aktualny czas: {aktualny_czas}\n"
             f"Pytanie: {zadanie}\n\nPlan:\n{plan}{kontekst_sieciowy}"
         ),
-        opcje={"num_ctx": 1536, "temperature": 0.45, "top_p": 0.85, "num_predict": 220},
+        opcje={"num_ctx": 1536, "temperature": 0.45, "top_p": 0.85, "num_predict": 200},
         statystyki_lista=statystyki,
         opis_postepu="Twórca pisze szkic",
     )
@@ -460,7 +461,7 @@ def zespol_5_agentow(zadanie: str, uzyj_internetu: bool = False) -> None:
                 f"Aktualny czas: {aktualny_czas}\n"
                 f"Pytanie: {zadanie}\n\nTekst:\n{szkic}{kontekst_sieciowy}"
             ),
-            {"num_ctx": 1536, "temperature": 0.05, "top_p": 0.4, "num_predict": 110},
+            {"num_ctx": 1536, "temperature": 0.05, "top_p": 0.4, "num_predict": 260},
             statystyki,
             True,
         )
@@ -476,7 +477,7 @@ def zespol_5_agentow(zadanie: str, uzyj_internetu: bool = False) -> None:
                 f"Aktualny czas: {aktualny_czas}\n"
                 f"Pytanie: {zadanie}\n\nTekst:\n{szkic}"
             ),
-            {"num_ctx": 1024, "temperature": 0.35, "top_p": 0.85, "num_predict": 80},
+            {"num_ctx": 1024, "temperature": 0.35, "top_p": 0.85, "num_predict": 180},
             statystyki,
             True,
         )
@@ -498,9 +499,9 @@ def zespol_5_agentow(zadanie: str, uzyj_internetu: bool = False) -> None:
             f"--- SCEPTYK ---\n{krytyka}\n\n"
             f"--- PRAKTYK ---\n{uwagi_praktyczne}"
         ),
-        opcje={"temperature": 0.2, "top_p": 0.65, "num_predict": 280},
+        opcje={"temperature": 0.2, "top_p": 0.65, "num_predict": 550},
         statystyki_lista=statystyki,
-        domyslny_ctx=2048,
+        domyslny_ctx=2560,
     )
 
     caly_czas = time.time() - start_czas
