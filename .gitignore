@@ -1,0 +1,6 @@
+wyniki_agentow.txt
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
