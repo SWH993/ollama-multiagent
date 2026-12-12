@@ -1,29 +1,29 @@
-# Terminalowy Asystent Multi-Agent (Ollama)
+# Terminal Multi-Agent Assistant (Ollama)
 
-Lokalny, terminalowy asystent AI oparty na **Ollamie**, łączący architekturę **5 współpracujących agentów** z wyspecjalizowanymi trybami jednosilnikowymi oraz opcjonalnym wyszukiwaniem w sieci (`/web`) przez DuckDuckGo.
+A local, terminal-based AI assistant powered by **Ollama**, combining an architecture of **5 collaborating agents** with specialized single-model modes and optional web search (`/web`) via DuckDuckGo.
 
-## Główne możliwości
+## Key Features
 
-- **Tryb domyślny (narada 5 ról):** wieloetapowy przepływ pracy realizowany lokalnie:
-  1. **Architekt** (`qwen3.5:4b`) – układa zwięzły plan odpowiedzi.
-  2. **Twórca** (`qwen3.5:4b`) – pisze pierwszy szkic na podstawie planu.
-  3. **Sceptyk** (`qwen3.5:9b`) – równolegle weryfikuje fakty, spójność z datą i brak dygresji.
-  4. **Praktyk** (`qwen3.5:4b`) – równolegle ocenia jasność, styl i zwięzłość polszczyzny.
-  5. **Redaktor Naczelny** (`SpeakLeash/bielik-11b-v3.1-instruct:Q4_K_M`) – składa finalną odpowiedź ze streamingiem na żywo.
-- **Tryby specjalne (komendy):**
-  - `/fast <pytanie>` – szybka odpowiedź jednym lekkim modelem (`qwen3.5:4b`).
-  - `/sec <zadanie>` – asystent homelab, SOC i bezpieczeństwa (wektory, artefakty w logach, detekcja/mitygacja na `qwen3.5:9b`).
-  - `/code <zadanie>` – pisanie, analiza i debugowanie kodu (`qwen3-coder:latest`).
-  - `/gpt <pytanie>` – ogólne zadania i rozumowanie z użyciem `gpt-oss:20b`.
-  - `/web <pytanie>` – pobiera kontekst z DuckDuckGo przed udzieleniem odpowiedzi (można łączyć z dowolnym trybem, np. `/gpt /web ...` lub `/sec /web ...`).
-  - `"exit", "wyjdź", "wyjdz", "quit", "q"` – pozwala na wyjście z programu i wyświetla wiadomość pożegnalną.
-- **Statystyki i zapis historii:** pomiar czasu każdego etapu, liczby wygenerowanych tokenów, przepustowości (`tok/s`) oraz automatyczny zapis wyników do `wyniki_agentow.txt`.
+- **Default mode (5-role deliberation):** a multi-stage workflow executed locally:
+  1. **Architect** (`qwen3.5:4b`) – creates a concise response plan.
+  2. **Creator** (`qwen3.5:4b`) – writes the initial draft based on the plan.
+  3. **Skeptic** (`qwen3.5:9b`) – verifies facts, date consistency, and lack of digressions in parallel.
+  4. **Practitioner** (`qwen3.5:4b`) – evaluates clarity, style, and conciseness in parallel.
+  5. **Editor-in-Chief** (`SpeakLeash/bielik-11b-v3.1-instruct:Q4_K_M`) – compiles the final response with live streaming.
+- **Special modes (commands):**
+  - `/fast <question>` – quick answer using a single lightweight model (`qwen3.5:4b`).
+  - `/sec <task>` – homelab, SOC, and security assistant (attack vectors, log artifacts, detection/mitigation on `qwen3.5:9b`).
+  - `/code <task>` – code writing, analysis, and debugging (`qwen3-coder:latest`).
+  - `/gpt <question>` – general tasks and reasoning using `gpt-oss:20b`.
+  - `/web <question>` – fetches context from DuckDuckGo before answering (can be combined with any mode, e.g., `/gpt /web ...` or `/sec /web ...`).
+  - `"exit", "wyjdź", "wyjdz", "quit", "q"` – exits the program and displays a farewell message.
+- **Statistics and history logging:** measures the duration of each stage, generated token count, throughput (`tok/s`), and automatically saves results to `wyniki_agentow.txt`.
 
-## Wymagania
+## Requirements
 
 - **Python** 3.10+
-- **Ollama** zainstalowana i uruchomiona lokalnie (`ollama serve`)
-- Pobrane modele w Ollamie:
+- **Ollama** installed and running locally (`ollama serve`)
+- Pulled models in Ollama:
 
 ```bash
 ollama pull qwen3.5:4b
@@ -33,9 +33,9 @@ ollama pull qwen3-coder:latest
 ollama pull gpt-oss:20b
 ```
 
-## Instalacja i uruchomienie
+## Installation and Usage
 
-### 1. Sklonuj repozytorium i utwórz środowisko wirtualne:
+### 1. Clone the repository and create a virtual environment:
 
 ```bash
 git clone https://github.com/SWH993/ollama-multiagent.git
@@ -44,29 +44,32 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 2. Zainstaluj zależności:
+### 2. Install dependencies:
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Uruchom skrypt:
+### 3. Run the script:
+
 ```bash
 python3 asystent.py
 ```
 
-## Przykład użycia:
-```
-Wyjaśnij krótko, czym różni się TCP od UDP.
-/fast Podaj 3 komendy do sprawdzenia użycia dysku w Linuksie.
-/sec Przeanalizuj podejrzane logowania SSH w /var/log/auth.log.
-/code Napisz w Pythonie parser logów Nginx zliczający kody HTTP 4xx i 5xx.
-/gpt Porównaj zalety i wady konteneryzacji LXC względem Dockera w homelabie.
-/gpt /web Sprawdź najnowsze wydanie jądra Linux i główne zmiany.
+## Usage Examples
+
+```text
+Explain briefly the difference between TCP and UDP.
+/fast Give 3 commands to check disk usage in Linux.
+/sec Analyze suspicious SSH logins in /var/log/auth.log.
+/code Write a Python Nginx log parser that counts HTTP 4xx and 5xx status codes.
+/gpt Compare the pros and cons of LXC containerization versus Docker in a homelab.
+/gpt /web Check the latest Linux kernel release and its main changes.
 ```
 
-## Konfiguracja
+## Configuration
 
-Na początku pliku skryptu możesz łatwo dopasować używane modele oraz parametry generowania (num_ctx, num_predict, temperature) do możliwości swojego sprzętu (VRAM / pamięć współdzielona GPU):
+At the top of the script file, you can easily adjust the models and generation parameters (`num_ctx`, `num_predict`, `temperature`) to match your hardware capabilities (VRAM / shared GPU memory):
 
 ```python
 MODEL_SZYBKI = "qwen3.5:4b"
@@ -76,4 +79,3 @@ MODEL_SEC = "qwen3.5:9b"
 MODEL_CODE = "qwen3-coder:latest"
 MODEL_GPT = "gpt-oss:20b"
 ```
-
